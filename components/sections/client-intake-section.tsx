@@ -96,7 +96,7 @@ ${data.vision}`;
       {/* Deep ambient background */}
       <div className="absolute inset-0 -z-10 pointer-events-none">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-mood-blue to-transparent opacity-50" />
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[900px] h-[300px] bg-mood-blue rounded-full blur-[120px] opacity-40" />
+        <div className="absolute bottom-0 start-/2 -translate-x-1/2 w-[900px] h-[300px] bg-mood-blue rounded-full blur-[120px] opacity-40" />
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PGRlZnM+PHBhdHRlcm4gaWQ9ImciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTAgNDBoNDBWMEgweiIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik0wIDQwaDQwVjBIMHoiIGZpbGw9Im5vbmUiIHN0cm9rZT0icmdiYSgyNTUsMjU1LDI1NSwwLjAyKSIvPjwvcGF0dGVybj48L2RlZnM+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsbD0idXJsKCNnKSIvPjwvc3ZnPg==')] opacity-30" />
       </div>
 
@@ -147,7 +147,7 @@ ${data.vision}`;
             </div>
             
             {/* Geometric accents */}
-            <div className="absolute top-1/2 -right-10 w-[1px] h-3/4 bg-gradient-to-b from-transparent via-glass-border to-transparent hidden xl:block" />
+            <div className="absolute top-1/2 -end- w-[1px] h-3/4 bg-gradient-to-b from-transparent via-glass-border to-transparent hidden xl:block" />
           </motion.div>
 
           {/* RIGHT SIDE: Smart Form */}
@@ -207,12 +207,12 @@ ${data.vision}`;
                     {errors.budget && <span className="text-[10px] text-red-500 uppercase tracking-widest font-bold bg-red-500/10 px-2 py-1 rounded">{errors.budget.message}</span>}
                   </div>
                   <div className="relative group max-w-sm">
-                    <span className="absolute left-5 top-1/2 -translate-y-1/2 text-muted font-bold">$</span>
+                    <span className="absolute start- top-1/2 -translate-y-1/2 text-muted font-bold">$</span>
                     <input
                       {...register("budget")}
                       type="text"
                       placeholder="e.g. 5,000"
-                      className="w-full bg-background/50 backdrop-blur-md border border-glass-border rounded-xl pl-10 pr-5 py-4 text-sm text-foreground font-medium placeholder:text-muted/50 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all duration-300 shadow-inner group-hover:border-white/20"
+                      className="w-full bg-background/50 backdrop-blur-md border border-glass-border rounded-xl ps- pe- py-4 text-sm text-foreground font-medium placeholder:text-muted/50 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all duration-300 shadow-inner group-hover:border-white/20"
                     />
                   </div>
                 </div>
@@ -244,7 +244,7 @@ ${data.vision}`;
                         placeholder="Full Name *"
                         className="w-full bg-background/50 backdrop-blur-md border border-glass-border rounded-xl px-5 py-4 text-sm text-foreground font-medium placeholder:text-muted/50 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all duration-300 shadow-inner group-hover:border-white/20"
                       />
-                      {errors.name && <span className="absolute -bottom-6 left-2 text-[10px] text-red-500 uppercase tracking-widest font-bold">{errors.name.message}</span>}
+                      {errors.name && <span className="absolute -bottom-6 start- text-[10px] text-red-500 uppercase tracking-widest font-bold">{errors.name.message}</span>}
                     </div>
                     <div className="space-y-2 relative group">
                       <input
@@ -253,7 +253,7 @@ ${data.vision}`;
                         placeholder="WhatsApp Number *"
                         className="w-full bg-background/50 backdrop-blur-md border border-glass-border rounded-xl px-5 py-4 text-sm text-foreground font-medium placeholder:text-muted/50 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all duration-300 shadow-inner group-hover:border-white/20"
                       />
-                      {errors.whatsapp && <span className="absolute -bottom-6 left-2 text-[10px] text-red-500 uppercase tracking-widest font-bold">{errors.whatsapp.message}</span>}
+                      {errors.whatsapp && <span className="absolute -bottom-6 start- text-[10px] text-red-500 uppercase tracking-widest font-bold">{errors.whatsapp.message}</span>}
                     </div>
                     <div className="space-y-2 md:col-span-2 relative group mt-2 md:mt-0">
                       <input
@@ -262,7 +262,7 @@ ${data.vision}`;
                         placeholder="Email Address (Optional)"
                         className="w-full bg-background/50 backdrop-blur-md border border-glass-border rounded-xl px-5 py-4 text-sm text-foreground font-medium placeholder:text-muted/50 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all duration-300 shadow-inner group-hover:border-white/20"
                       />
-                      {errors.email && <span className="absolute -bottom-6 left-2 text-[10px] text-red-500 uppercase tracking-widest font-bold">{errors.email.message}</span>}
+                      {errors.email && <span className="absolute -bottom-6 start- text-[10px] text-red-500 uppercase tracking-widest font-bold">{errors.email.message}</span>}
                     </div>
                   </div>
                 </div>

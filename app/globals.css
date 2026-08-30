@@ -596,20 +596,20 @@ button { font: inherit; }
 .header-icon-button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
 .site-header-fixed .header-actions { gap: .55rem; }
 @media (max-width: 640px) {
-  .site-header-fixed { direction: ltr; }
+  .site-header-fixed {  }
   .site-header-fixed .brand-mark { order: 0; gap: .55rem; }
   .site-header-fixed .brand-copy { font-size: .68rem; }
   .site-header-fixed .brand-avatar { width: 31px; height: 31px; }
-  .site-header-fixed .header-actions { order: 1; margin-left: auto; gap: .42rem; direction: ltr; }
+  .site-header-fixed .header-actions { order: 1; margin-left: auto; gap: .42rem;  }
   .site-header-fixed .header-icon-button { width: 32px; height: 32px; }
   .site-header-fixed .menu-button { order: 3; width: 32px; height: 32px; padding: .35rem; }
-  .site-header-fixed .main-nav { direction: rtl; }
+  .site-header-fixed .main-nav {  }
 }
 @media (min-width: 641px) {
-  .site-header-fixed { direction: ltr; }
+  .site-header-fixed {  }
   .site-header-fixed .brand-mark { order: 0; }
-  .site-header-fixed .main-nav { order: 1; direction: ltr; margin-left: auto; margin-right: 1rem; }
-  .site-header-fixed .header-actions { order: 2; direction: ltr; margin-left: 0; }
+  .site-header-fixed .main-nav { order: 1;  margin-left: auto; margin-right: 1rem; }
+  .site-header-fixed .header-actions { order: 2;  margin-left: 0; }
 }
 
 /* Resume language download menu */
@@ -637,4 +637,12 @@ button { font: inherit; }
   .project-card-featured {
     grid-column: 1 / -1;
   }
+}/* RTL Icon Flips */
+html[dir='rtl'] .lucide-arrow-up-right,
+html[dir='rtl'] .lucide-chevron-right,
+html[dir='rtl'] .lucide-chevron-left,
+html[dir='rtl'] .lucide-external-link,
+html[dir='rtl'] .lucide-move-right,
+html[dir='rtl'] .lucide-move-left {
+  transform: scaleX(-1);
 }

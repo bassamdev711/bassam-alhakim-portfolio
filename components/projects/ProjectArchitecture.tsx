@@ -41,7 +41,7 @@ export default function ProjectArchitecture({ layers }: ProjectArchitectureProps
       </div>
       
       {/* Decorative System Flow Line */}
-      <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/5 to-transparent" />
+      <div className="absolute bottom-0 start- end- h-[1px] bg-gradient-to-r from-transparent via-white/5 to-transparent" />
     </section>
   );
 }

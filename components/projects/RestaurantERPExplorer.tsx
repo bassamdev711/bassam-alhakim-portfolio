@@ -149,7 +149,7 @@ export default function RestaurantERPExplorer({ accentColor = "#2563eb" }: Resta
         <button
           onClick={scrollPrev}
           disabled={activeIndex === 0}
-          className={`absolute left-4 md:left-12 z-20 p-4 rounded-full border border-white/10 bg-black/60 text-white backdrop-blur-md transition-all duration-500 hover:border-white hover:scale-110 active:scale-95 ${
+          className={`absolute start- md:start- z-20 p-4 rounded-full border border-white/10 bg-black/60 text-white backdrop-blur-md transition-all duration-500 hover:border-white hover:scale-110 active:scale-95 ${
             activeIndex === 0 ? "opacity-0 pointer-events-none" : "opacity-100"
           }`}
           style={{ boxShadow: `0 0 20px rgba(0,0,0,0.5)` }}
@@ -162,7 +162,7 @@ export default function RestaurantERPExplorer({ accentColor = "#2563eb" }: Resta
         <button
           onClick={scrollNext}
           disabled={activeIndex === images.length - 1}
-          className={`absolute right-4 md:right-12 z-20 p-4 rounded-full border border-white/10 bg-black/60 text-white backdrop-blur-md transition-all duration-500 hover:border-white hover:scale-110 active:scale-95 ${
+          className={`absolute end- md:end- z-20 p-4 rounded-full border border-white/10 bg-black/60 text-white backdrop-blur-md transition-all duration-500 hover:border-white hover:scale-110 active:scale-95 ${
             activeIndex === images.length - 1 ? "opacity-0 pointer-events-none" : "opacity-100"
           }`}
           style={{ boxShadow: `0 0 20px rgba(0,0,0,0.5)` }}
@@ -222,7 +222,7 @@ export default function RestaurantERPExplorer({ accentColor = "#2563eb" }: Resta
                   )}
 
                   {/* Absolute subtle index counter */}
-                  <div className="absolute bottom-6 left-8 text-white/50 text-[10px] font-black uppercase tracking-[0.2em] bg-black/40 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/5">
+                  <div className="absolute bottom-6 start- text-white/50 text-[10px] font-black uppercase tracking-[0.2em] bg-black/40 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/5">
                     {img.label} / 21
                   </div>
                 </div>
@@ -316,7 +316,7 @@ export default function RestaurantERPExplorer({ accentColor = "#2563eb" }: Resta
             {/* Close Button */}
             <button
               onClick={() => setLightboxImage(null)}
-              className="absolute top-6 right-6 p-4 rounded-full bg-white/5 border border-white/10 text-white hover:bg-white/10 hover:border-white transition-all duration-500 z-50 hover:scale-110 active:scale-95"
+              className="absolute top-6 end- p-4 rounded-full bg-white/5 border border-white/10 text-white hover:bg-white/10 hover:border-white transition-all duration-500 z-50 hover:scale-110 active:scale-95"
             >
               <X size={20} />
             </button>

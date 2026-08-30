@@ -111,7 +111,7 @@ export default function HouseOfSpicesGallery({ accentColor = "#b45309" }: HouseO
         <button
           onClick={() => scrollTo(Math.max(0, activeIndex - 1))}
           disabled={activeIndex === 0}
-          className={`absolute left-4 md:left-10 z-20 p-3 md:p-4 rounded-full border border-glass-border bg-glass-surface text-foreground backdrop-blur-md transition-all duration-500 hover:scale-110 active:scale-95 ${activeIndex === 0 ? "opacity-0 pointer-events-none" : "opacity-100"}`}
+          className={`absolute start- md:start- z-20 p-3 md:p-4 rounded-full border border-glass-border bg-glass-surface text-foreground backdrop-blur-md transition-all duration-500 hover:scale-110 active:scale-95 ${activeIndex === 0 ? "opacity-0 pointer-events-none" : "opacity-100"}`}
           aria-label="Previous"
         >
           <ChevronLeft size={22} />
@@ -121,7 +121,7 @@ export default function HouseOfSpicesGallery({ accentColor = "#b45309" }: HouseO
         <button
           onClick={() => scrollTo(Math.min(total - 1, activeIndex + 1))}
           disabled={activeIndex === total - 1}
-          className={`absolute right-4 md:right-10 z-20 p-3 md:p-4 rounded-full border border-glass-border bg-glass-surface text-foreground backdrop-blur-md transition-all duration-500 hover:scale-110 active:scale-95 ${activeIndex === total - 1 ? "opacity-0 pointer-events-none" : "opacity-100"}`}
+          className={`absolute end- md:end- z-20 p-3 md:p-4 rounded-full border border-glass-border bg-glass-surface text-foreground backdrop-blur-md transition-all duration-500 hover:scale-110 active:scale-95 ${activeIndex === total - 1 ? "opacity-0 pointer-events-none" : "opacity-100"}`}
           aria-label="Next"
         >
           <ChevronRight size={22} />
@@ -184,7 +184,7 @@ export default function HouseOfSpicesGallery({ accentColor = "#b45309" }: HouseO
 
                   {/* Device type badge */}
                   <div
-                    className="absolute bottom-5 left-6 flex items-center gap-2 text-[9px] font-black uppercase tracking-[0.2em] bg-black/50 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/10 text-white/60"
+                    className="absolute bottom-5 start- flex items-center gap-2 text-[9px] font-black uppercase tracking-[0.2em] bg-black/50 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/10 text-white/60"
                   >
                     {isMobile ? <Smartphone size={10} /> : <Monitor size={10} />}
                     {isMobile ? "Mobile" : "Desktop"}
@@ -260,7 +260,7 @@ export default function HouseOfSpicesGallery({ accentColor = "#b45309" }: HouseO
           >
             <button
               onClick={() => setLightboxImage(null)}
-              className="absolute top-6 right-6 p-4 rounded-full bg-white/5 border border-white/10 text-white hover:bg-white/10 hover:border-white transition-all duration-500 z-50 hover:scale-110"
+              className="absolute top-6 end- p-4 rounded-full bg-white/5 border border-white/10 text-white hover:bg-white/10 hover:border-white transition-all duration-500 z-50 hover:scale-110"
             >
               <X size={20} />
             </button>
