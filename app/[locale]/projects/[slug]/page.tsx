@@ -21,6 +21,8 @@ const slugByName: Record<string, string> = {
   "Bassam Keyboard / كيبورد بسام": "bassam-keyboard",
   "Roti Man / روتي مان": "roti-man",
   "Notification Vault / مدير الإشعارات": "notification-vault",
+  "Shahrazad / شهرزاد": "shahrazad",
+  "Fadl Azzam / فضل عزام": "fadl-azzam",
 };
 
 function findProject(slug: string) {
