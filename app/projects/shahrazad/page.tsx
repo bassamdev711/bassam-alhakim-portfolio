@@ -112,7 +112,7 @@ export default function ShahrazadPage() {
       stats={stats}
       engineeringSummary="The platform delivers sub-second TTFB globally, withstands high concurrency flash sales without connection dropouts, and gives business operations complete oversight from supplier logistics to real-time packaging."
       githubUrl="https://github.com/bassamdev711/basmatanaqa"
-      liveUrl="https://shahrazad-store-o1xgsaop0-bassam-abdulhakim-s-projects.vercel.app"
+      liveUrl="https://shahrazadstore.com/"
       images={images}
     />
   );
