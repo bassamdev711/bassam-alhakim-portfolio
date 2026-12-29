@@ -12,15 +12,36 @@ export function GithubMark({ size = 17 }: { size?: number }) {
 
 export function PortfolioHeader({ locale }: { locale: Locale }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const navRef = useRef<HTMLElement>(null);
   const closeMenu = () => setMenuOpen(false);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onPointerDown = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (!navRef.current?.contains(target) && !menuButtonRef.current?.contains(target)) setMenuOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [menuOpen]);
   const d = getDictionary(locale);
   const targetLocale = locale === "ar" ? "en" : "ar";
   return <header className="site-header site-header-fixed">
     <a href="#top" className="brand-mark" onClick={closeMenu} aria-label={d.header.home}><span className="brand-avatar"><Image src="/developer-hero-576.webp" alt="" fill sizes="36px" /></span><span className="brand-copy">Bassam Alhakim<span>/</span></span></a>
-    <nav className={`main-nav ${menuOpen ? "is-open" : ""}`} aria-label={locale === "ar" ? "التنقل الرئيسي" : "Primary navigation"}>
+    <nav ref={navRef} id="portfolio-primary-nav" className={`main-nav ${menuOpen ? "is-open" : ""}`} aria-label={locale === "ar" ? "التنقل الرئيسي" : "Primary navigation"}>
       <a href="#work" onClick={closeMenu}>{d.nav.selectedWork}</a><a href="#orasoft" onClick={closeMenu}>{d.nav.orasoft}</a><a href="#approach" onClick={closeMenu}>{d.nav.approach}</a><a href="#about" onClick={closeMenu}>{d.nav.about}</a><a href="#contact" onClick={closeMenu}>{d.nav.contact}</a>
     </nav>
-    <div className="header-actions"><ResumeDownloadMenu locale={locale} variant="header" /><Link href={`/${targetLocale}`} className="header-icon-button" aria-label={`${d.language.label}: ${d.language.switchTo}`} title={d.language.switchTo}><Languages size={16} /></Link><button className="menu-button" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? d.header.closeMenu : d.header.menu} aria-expanded={menuOpen}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button></div>
+    <div className="header-actions"><ResumeDownloadMenu locale={locale} variant="header" /><Link href={`/${targetLocale}`} className="header-icon-button" aria-label={`${d.language.label}: ${d.language.switchTo}`} title={d.language.switchTo}><Languages size={16} /></Link><button ref={menuButtonRef} type="button" className="menu-button" aria-controls="portfolio-primary-nav" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? d.header.closeMenu : d.header.menu} aria-expanded={menuOpen}>{menuOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}</button></div>
   </header>;
 }
 
