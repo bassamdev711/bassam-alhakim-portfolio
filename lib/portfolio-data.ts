@@ -58,3 +58,29 @@ export const capabilities = [
 ] as const;
 
 export const technologies = ["Next.js", "TypeScript", "React Three Fiber", "Prisma", "PostgreSQL", "Laravel", "Flutter", "Vercel", "Firebase", "Windows Server", "Kotlin", "React Native", "C++", "MySQL"] as const;
+
+
+// Shared by project pages, homepage links and the sitemap.
+export const slugByName: Record<string, string> = {
+  "Restaurant ERP / إدارة المطعم": "restaurant-erp",
+  "ESP32 Smart Meter / العداد الذكي": "esp32-smart-meter",
+  "WiFi Monitor Pro / مراقب WiFi": "wifi-monitor-pro",
+  "TIF / طيف": "tif",
+  "House of Spices / بيت البهارات": "house-of-spices",
+  "ATHR / أثر": "athr",
+  "ORVÉN / أورفن": "orven",
+  "TAQA HOME / طاقة هوم": "taqa-home",
+  "Dr. Layan Clinic / عيادة د. ليان": "dr-layan-clinic",
+  "MATEEN / متين": "maten",
+  "Bassam Keyboard / كيبورد بسام": "bassam-keyboard",
+  "Roti Man / روتي مان": "roti-man",
+  "Notification Vault / مدير الإشعارات": "notification-vault",
+  "Shahrazad / شهرزاد": "shahrazad",
+  "Fadl Azzam / فضل عزام": "fadl-azzam",
+};
+
+export function getProjectSlug(project: Pick<PortfolioProject, "name">): string {
+  const slug = slugByName[project.name];
+  if (!slug) throw new Error(`Missing case study slug for ${project.name}`);
+  return slug;
+}

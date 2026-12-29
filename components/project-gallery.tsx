@@ -36,14 +36,16 @@ export function ProjectGallery({ project, featured = false, locale, dictionary }
   }, [isOpen]);
 
   useEffect(() => {
-    if (featured || isOpen) return;
+    if (featured || isOpen || project.gallery.length <= 1) return;
+    if (window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches || typeof IntersectionObserver === "undefined") return;
     let interval: ReturnType<typeof setInterval>;
     const observer = new IntersectionObserver(
       (entries) => {
+        clearInterval(interval);
         if (entries[0].isIntersecting) {
           interval = setInterval(() => {
-            setPreviewIndex(Math.floor(Math.random() * project.gallery.length));
-          }, 2500);
+            if (document.visibilityState === "visible") setPreviewIndex((index) => (index + 1) % project.gallery.length);
+          }, 6000);
         } else {
           clearInterval(interval);
         }
